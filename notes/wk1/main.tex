@@ -1,0 +1,186 @@
+\documentclass{article}
+
+\newcommand{\p}{\partial}
+
+\title{Week 1 class notes}
+\author{ATM Jahid Hasan}
+
+\begin{document}
+\maketitle
+
+\section{January 9}
+\begin{itemize}
+	\item Two suggested textbooks
+	\item The course has three parts.
+	\item Structure of class:
+		\begin{itemize}
+			\item Theoretical background
+			\item DFT Primer (theory - applied theory)
+			\item Practical use of DFT
+		\end{itemize}
+	\item Purpose of each part
+		\begin{itemize}
+			\item Engr. disciplines only teach parts of important
+				background theory; often associated with
+				electronic/optical properties; not to be deep
+				but provide context
+			\item Applied theory of DFT; how is a PW DFT code
+				constructed; fully functional but not fast
+				python code; helps understand/appreciate what
+				modern codes are doing
+			\item Practical application of DFT to materials; VASP;
+				lecture (topic); application in class
+		\end{itemize}
+	\item Why you should study DFT? DFT Papers through years
+		\begin{itemize}
+			\item 1973-1977 $\sim$ 20
+			\item 1978-1982 $\sim$ 70
+			\\$\vdots$
+			\item 2013-2017 $\sim$ 67,000
+			\item 2018-2022 $\sim$ 94,000
+		\end{itemize}
+	\item Reasons for growth of use of DFT
+		\begin{itemize}
+			\item Dramatic increase in computational power
+			\item Trust in the method and approach; improvement in
+				approximations (XC)
+			\item Predictive approaches to deal with complex
+				chemical systems
+		\end{itemize}
+	\item DFT is used outside of academic settings.
+	\item What computational tools are used in industry?
+		\begin{itemize}
+			\item Mechanics (FEA) - 80\%
+			\item Thermodynamic (CALPHAD) - 50\%
+			\item DFT - 47\%
+			\item Programming languages - 40\%
+		\end{itemize}
+	\item General strengths of DFT
+		\begin{itemize}
+			\item Precise control of system setup
+			\item Ability to explore harsh conditions
+			\item Ability to numerically solve a problem with no
+				closed analytic solution
+			\item Develop structure-property relationships
+		\end{itemize}
+	\item Weaknesses
+		\begin{itemize}
+			\item Time scales
+			\item Length scales
+			\item Method limitations
+		\end{itemize}
+	\item Examples of use of DFT to predict properties: phase diagrams and
+		properties, bonding analysis, predictions in harsh
+		environments, predicting properties of amorphous materials,
+		electronic and optical properties (LDA, HSE, HF)
+	\item Band gaps depend on the choice of functionals.
+	\item Databases, informatics, AI/ML: DFT is central to these efforts.
+	\item DFT is a powerful engine to predict properties of existing and
+		yet to be made materials. AFLOW (Duke) and Materials Project
+		(UCB).
+	\item Most predictions are at GGA (PBE).
+	\item Databasing has led to the development of standards.
+	\item Theoretical background
+		\begin{itemize}
+			\item Electrostatics
+			\item Quantum mechanics
+		\end{itemize}
+	\item Units: SI units, Atomic Hartree units
+\end{itemize}
+
+
+\section{January 11}
+\begin{itemize}
+	\item Coordinates: Cartesian $[x,y,z]$, spheical.
+	\item Consequences to switching to spherical coords.
+	\item $dV = dx dy dz$ in Cartesian, $dV = r^2 \sin \theta dr d\theta
+		d\phi$ in spherical
+	\item Limits of integration: $x,y,z = -\infty \to \infty$ in Cartesian
+		and $r = 0 \to \infty; \theta = 0 \to \pi; \phi = 0 \to 2\pi$
+		in spherical.
+	\item Laplacian $\nabla^2 f = \frac{\p^2 f}{\p x^2} + \frac{\p^2 f}{\p
+		y^2} + \frac{\p^2 f}{\p z^2} = \frac{1}{r^2} \frac{\p}{\p r}
+		(r^2 \frac{\p f}{\p r}) + \frac{1}{r^2\sin\theta}
+		\frac{\p}{\p\theta} (\sin \theta \frac{\p f}{\p\theta}) +
+		\frac{1}{r^2 \sin\theta} \frac{\p^2 f}{\p\phi^2}$
+	\item Electrostatics: bonds are an accumulation of electric charges: QM
+		is needed to understand all aspects of this picture
+	\item Covalent bond ($H_2$): positive point charges and negative cloud
+		of electrons
+	\item The energy to bring two positive point charges together $U =
+		\frac{kq_1 q_2}{r_{12}}$ where $k = \frac{1}{4\pi\epsilon_0}$.
+		[SI units]
+	\item $U = \frac{q_1 q_2}{r_{12}}$ [r is in Bohr and U is in Hartree]
+	\item $U = \frac{q_1 q_2}{r_{12}} + \frac{q_1 q_3}{r_{13}} + \frac{q_2
+		q_3}{r_{23}} = \sum_i \sum_{j>i} \frac{q_i q_j}{r_{ij}} =
+		\frac{1}{2} \sum_i \sum_j \frac{q_i q_j}{r_{ij}}$
+	\item Electron cloud: continuous charge distribution: sums become
+		integrals $U = \frac{1}{2} \int dr^3 \int dr'^3
+		\frac{n(r)n(r')}{|r - r'|}$
+	\item The integral is challenging/expensive. This can be simplified to
+		a single integral by using the electronic potential $\phi(r)$.
+	\item $U = \frac{1}{2} \int dr^3 \phi(r) n(r)$ where $\phi(r) = \int
+		dr'^3 \frac{n(r')}{|r - r'|}$
+	\item Poisson equation $\nabla^2 \phi(r) = - \frac{n(r)}{\epsilon}$ [SI
+		units]
+	\item $\nabla^2 \phi(r) = - 4\pi n(r)$ [Atomic units]
+	\item Quantum mechanics: Schrodinger equation
+	\item $i\hbar \frac{\p \psi}{\p t} = - \frac{\hbar^2}{2m} \frac{\p^2
+		\psi}{\p x^2} + V\psi$ [1D]
+	\item From $\psi(x,t)$, one can obtain the proability of finding the
+		particle between x and x+dx at time t. The probability is
+		$|\psi|^2 dx$. $|\psi|^2 = \psi^* \psi$.
+	\item $\int_{-\infty}^{\infty} |\psi|^2 dx = 1$ [normalized]
+	\item Once normalized, will the wavefunction remain normalized with
+		respect to time? Yes.
+	\item Typical questions addressed by the wave function
+		\begin{itemize}
+			\item What is the average position of the particle?
+				$\langle x \rangle = \int_{-\infty}^{\infty}
+				\psi^* x \psi dx = \int_{-\infty}^{\infty}
+				|\psi|^2 x dx$
+			\item Physically represents the averages of repeated
+				measurements of the particle at x and time t
+				that all originate from identically prepared
+				systems described by $\psi(x,t)$.
+			\item What is the average position of the particle with
+				time? $\frac{\p \langle x \rangle}{\p t}$.
+				After math, $\frac{\p \langle x \rangle}{\p t}
+				= - \frac{i\hbar}{m} \int_{-\infty}^{\infty}
+				\psi^* (\frac{\p}{\p x}) \psi dx$. \\
+				$\langle p \rangle = m \frac{\p \langle x
+				\rangle}{\p t} = - i\hbar
+				\int_{-\infty}^{\infty} \psi^* (\frac{\p}{\p
+				x}) \psi dx$
+		\end{itemize}
+	\item Time independent Schrodinger equation
+	\item $i\hbar \frac{\p \psi}{\p t} = - \frac{\hbar^2}{2m} \frac{\p^2
+		\psi}{\p x^2} + V\psi$
+	\item $\psi(x,t) = \psi(x) \psi(t)$
+	\item $i\hbar \frac{\p f}{\p t} = Ef$ [Time]
+	\item $(-\frac{\hbar^2}{2m} \frac{d^2}{dx^2} + V) \psi = E \psi$
+		[Spatial]
+	\item $(\frac{p^2}{2m} + V) \psi = E \psi$
+	\item First use of time independent Schrodinger equation
+	\item Definte the potential $V(x) = 0$ for $0 \geq x \geq a$ and $V(x)
+		= \infty$ elsewhere.
+	\item $(-\frac{\hbar^2}{2m} \frac{d^2}{dx^2} + V) \psi = E \psi$
+	\item $-\frac{\hbar^2}{2m} \frac{d^2}{dx^2} \psi = E \psi$
+	\item $\frac{d^2}{dx^2} \psi + k^2 \psi = 0$ where $k =
+		\frac{\sqrt{2mE}}{\hbar}$
+	\item $\psi(x) = A \sin(kx) + B \cos(kx)$
+	\item Outside the wall, $V \to \infty$. So, $\psi \to 0$ at $x = 0$ and
+		$x = a$.
+	\item Using boundary constraints to remove constants. $B = 0$
+	\item $\psi(x = a) = A\sin(ka) = 0$. So, $k_n = \frac{n\pi}{a}$ where
+		$n = 1, 2, 3, \cdots$.
+	\item $k_n = \frac{\sqrt{2mE}}{\hbar} = \frac{n\pi}{a}$. This leads to
+		$E_n = \frac{n^2 k^2 \pi^2}{2ma^2}$.
+	\item Normalize $\psi$. $\int |\psi|^2 dx = 1$. From that, $A =
+		\sqrt{2/a}$.
+	\item $\psi_n(x) = \sqrt{\frac{2}{a}} \sin (\frac{n\pi}{a} x)$ and $E_n
+		= \frac{n^2 k^2 \pi^2}{2ma^2}$.
+\end{itemize}
+
+
+\end{document}
