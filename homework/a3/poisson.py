@@ -22,8 +22,7 @@ sigma2=0.5
 # phi=phi.reshape(-1,1)
 
 # #Calculate numerical and analytical couloumb energies
-# Unum=0.5*np.matmul(np.transpose(cJ(phi)),O(cJ(n)))
-# Unum=np.sum(np.real(Unum[0])) 
+# Unum = float(0.5 * np.real(cJ(phi).T.conj() @ O(cJ(n))))
 # Uanal=((1/sigma1+1/sigma2)*0.5-np.sqrt(2)/np.sqrt(np.power(sigma1,2)+np.power(sigma2,2)))/np.sqrt(np.pi)
 # print(f'Calculated Hartree Energy = {Unum: .8f} Hartree')
 # print(f'Exact Hartree Energy = {Uanal: .8f} Hartree')
