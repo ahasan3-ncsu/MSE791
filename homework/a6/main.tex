@@ -1,0 +1,143 @@
+\documentclass{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{xcolor, listings}
+\usepackage{graphicx, subcaption}
+\usepackage{amsmath, bm}
+\usepackage{placeins, booktabs}
+
+\title{MSE 791 Homework 6}
+\author{ATM Jahid Hasan}
+
+\begin{document}
+\maketitle
+
+\section{Energy of different crystal structures of Fe}
+\subsection{a}
+An energy vs volume calculation is performed using the LDA pseudopotential. The
+results are plotted in Figure \ref{fig:a}. The Birch-Murnaghan equation of
+state (B-M EOS) is used to find the minimum energy from the energy and volume
+data. This EOS is as follows.
+
+\begin{align}
+	E(V) = E_0 + \frac{9V_0 B_0}{16} \bigg\{ \big[ (V_0/V)^{2/3} - 1
+	\big]^3 B_0' + \big[ (V_0/V)^{2/3} - 1 \big]^2 \big[ 6 - 4(V_0/V)^{2/3}
+	\big] \bigg\}
+\end{align}
+where $E_0, V_0, B_0, B_0'$ are all adjustable parameters. Least squares
+regression is carried out to find these parameters. The B-M EOS fits are also
+included in Figure \ref{fig:a}.
+
+\begin{figure}[ht]
+	\begin{subfigure}{0.33\textwidth}
+		\caption{}
+		\includegraphics[width=\textwidth]{data/fcc_lda.pdf}
+	\end{subfigure}
+	\begin{subfigure}{0.33\textwidth}
+		\caption{}
+		\includegraphics[width=\textwidth]{data/bcc_lda.pdf}
+	\end{subfigure}
+	\begin{subfigure}{0.33\textwidth}
+		\caption{}
+		\includegraphics[width=\textwidth]{data/sc_lda.pdf}
+	\end{subfigure}
+	\caption{
+		Energy per atom vs. volume per atom plots for (a) fcc, (b) bcc,
+		and (c) sc structures of Fe. The calculations are performed
+		using the \textbf{LDA} pseudopotential. Energy is in eV and
+		volume is in \AA$^3$.
+	}
+	\label{fig:a}
+\end{figure}
+
+\begin{table}[ht]
+\centering
+\caption{Ground state energies for the \textbf{LDA} pseudopotential.}
+\label{tab:a}
+\begin{tabular}{ll}
+\toprule
+Crystal structure & $E_0$ \\
+\midrule
+fcc               & -9.30885102    \\
+bcc               & -9.22464508    \\
+sc                & -8.34996965    \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table \ref{tab:a} reports the ground state energies for the different crystal
+structures for the LDA pseudopotential. The minimum occurs for the fcc
+structure. Therefore, the \textbf{fcc} structure is the most stable at 0 K
+according to LDA.
+
+
+\FloatBarrier
+\subsection{b}
+An energy vs volume is conducted using the GGA pseudopotential. The results are
+displayed in Figure \ref{fig:b}. The B-M EOS is used again to fit the energy
+vs. volume data for different crystal structures. Least squares calculations
+are carried out using the \texttt{scipy.optimize} library in Python.
+
+\begin{figure}[ht]
+	\begin{subfigure}{0.33\textwidth}
+		\caption{}
+		\includegraphics[width=\textwidth]{data/fcc_gga.pdf}
+	\end{subfigure}
+	\begin{subfigure}{0.33\textwidth}
+		\caption{}
+		\includegraphics[width=\textwidth]{data/bcc_gga.pdf}
+	\end{subfigure}
+	\begin{subfigure}{0.33\textwidth}
+		\caption{}
+		\includegraphics[width=\textwidth]{data/sc_gga.pdf}
+	\end{subfigure}
+	\caption{
+		Energy per atom vs. volume per atom plots for (a) fcc, (b) bcc,
+		and (c) sc structures of Fe. The calculations are performed
+		using the \textbf{GGA} pseudopotential. Energy is in eV and
+		volume is in \AA$^3$.
+	}
+	\label{fig:b}
+\end{figure}
+
+\begin{table}[ht]
+\centering
+\caption{Ground state energies for the \textbf{GGA} pseudopotential.}
+\label{tab:b}
+\begin{tabular}{ll}
+\toprule
+Crystal structure & $E_0$ \\
+\midrule
+fcc               & -8.09279378    \\
+bcc               & -8.232557    \\
+sc                & -7.4166424    \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table \ref{tab:b} reports the ground state energies for the different crystal
+structures for the GGA pseudopotential. In this case, the minimum occurs for
+the bcc structure. Hence, the \textbf{bcc} structure is the most stable at 0 K
+according to GGA.
+
+
+\FloatBarrier
+\subsection{c}
+The minimum energy structures are different for the LDA and GGA methods. The
+LDA calculations suggest the most stable structure at 0 K is fcc, whereas GGA
+calculations suggest it is bcc. Below $920^{\circ}$ C, Fe has a bcc structure.
+Therefore, the GGA pseudopotential agrees with the experimental expectation of
+the lowest energy crystal structure. The shortcoming of LDA comes from the
+approximation that local behavior is only affected by local density.
+
+
+\FloatBarrier
+\subsection{d}
+In this study, DFT calculations are performed to investigate the crystal
+structure of Fe. The calculations are conducted using the LDA and the GGA
+pseudopotentials. A kinetic energy cutoff of 267.969 eV is used for LDA and
+267.882 eV for GGA. A k-point mesh of 9x9x9 is used throughout the study. All
+calculations are performed using the Vienna Ab initio Simulation Package (VASP)
+software.
+
+
+\end{document}
