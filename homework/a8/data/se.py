@@ -1,6 +1,6 @@
 #!/usr/bin/env python
 
-Ebulk = -.27345639E+01
+Ebulk = -.27134339E+01
 
 with open('energ.csv', 'r') as f:
     jar = f.readlines()

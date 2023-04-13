@@ -62,7 +62,7 @@ surfaces to reduce the surface energy.
 \centering
 \caption{The top three interplanar distances in the relaxed surfaces.}
 \label{tab:d}
-\begin{tabular}{llll}
+\begin{tabular}{cccc}
 \toprule
          & (100)    & (110)    & (111)    \\
 \midrule
@@ -96,7 +96,63 @@ $d_{34}$ & 2.075414 & 1.438018 & 2.389155 \\
 
 \FloatBarrier
 \section{Surface energies}
+To calculate the surface energies, we use the following equation.
+\begin{align}
+	\gamma = \frac{1}{2A} [E_{slab} - n E_{bulk}]
+\end{align}
+
+$E_{slab}$ values are calculated for the three surfaces of fcc Ag using VASP.
+$E_{bulk}$ is calculated using a gamma centered k-point mesh of $9 \times 9
+\times 9$ and an ENCUT of 400 eV. The surface areas are calculated as $A = a_x
+a_y$. Table \ref{tab:se} lists the calculated surface energies. The (111)
+surface has the least energy. This is expected since (111) has the highest
+coordination. The (110) surface has the highest energy, followed by the (100)
+surface. The previous explanation works here as well because the (110) surface
+has the least coordination among the three. It is to be noted that GGA
+underestimates the surface energies in this case.
+
+\begin{table}[ht]
+\centering
+\caption{Surface energies of the fcc Ag surfaces.}
+\label{tab:se}
+\begin{tabular}{cc}
+\toprule
+Surface   & Energy (eV/\AA$^2$)  \\
+\midrule
+(100)     & 0.0486  \\
+(110)     & 0.0532  \\
+(111)     & 0.0428  \\
+\bottomrule
+\end{tabular}
+\end{table}
+
 
 \section{Numerical details}
+The same GGA pseudopotential is used for both the surface and the bulk
+calculations. The ENCUT value is varied from 300 to 500 eV with a step size of
+25 eV. The selection criterion is that the successive difference in energy has
+to be less than 1 meV/atom. This criterion is satisfied at 400 eV, the same
+cutoff for surface calculations. Afterwards, the gamma centered k-point mesh
+density is altered to $j \times j \times j$ where $j=9, 11, 13, \ldots, 21$. It
+is found that the successive difference in energies falls below 1 meV/atom when
+a mesh density of $17 \times 17 \times 17$ is used. The $E_{bulk}$ calculations
+are then performed with an ENCUT of 400 eV and a gamma centered k-point mesh
+density of $17 \times 17 \times 17$. All other options in the INCAR file are
+kept the same for both surface and bulk calculations.
+
+\begin{figure}[ht]
+	\begin{subfigure}{0.49\textwidth}
+		\caption{}
+		\includegraphics[width=\textwidth]{data/conv1.pdf}
+	\end{subfigure}
+	\begin{subfigure}{0.49\textwidth}
+		\caption{}
+		\includegraphics[width=\textwidth]{data/conv2.pdf}
+	\end{subfigure}
+	\caption{Convergence tests with respect to (a) ENCUT and (b) K-point
+	mesh.}
+	\label{fig:conv}
+\end{figure}
+
 
 \end{document}
