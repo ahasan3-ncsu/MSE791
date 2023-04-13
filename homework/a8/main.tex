@@ -11,14 +11,87 @@
 \begin{document}
 \maketitle
 
+
 \section{Coordination of fcc structure}
+In FCC structures, each atom is in contact with 12 nearest neighbors.
+Therefore, the coordination of fcc bulk structure is 12.
+
 
 \section{Nearest neighbor distance in fcc}
+In FCC unit cell, a corner atom's nearest neighbors are face atoms close to
+that corner. If lattice parameter is $a_0$, then the nearest neighbor
+distance is
+\begin{align}
+	d_{nn} &= \frac{a_0}{\sqrt{2}} \\
+	       &= \frac{4.16}{\sqrt{2}} \text{\AA} \\
+	       &= 2.942 \text{\AA}
+\end{align}
+
 
 \section{Coordination of (100), (110), and (111) surfaces}
+The coordination of the atoms on fcc (100) surface is 8. These atoms have 4
+nearest neighbors in the surface layer and another 4 in layer immediately below
+the surface.
+
+The coordination of the atoms on fcc (110) surface is 7. Each surface atom has
+2 nearest neighbor atoms in the surface layer, 4 in layer below it, and 1 in
+the third layer. Also, the layer of atoms immediately below the surface only
+have a coordination of 11. It is because they are missing one nearest neighbor
+atoms that should have been two layers away (above the surface).
+
+The fcc (111) surface atoms have a coordination of 9 since they have 6 nearest
+neighbors in the surface layer and 3 in the layer immediately below it.
+
 
 \section{Interplanar distances}
+The interplanar distances are calculated as follows.
+\begin{align}
+	d_{ij} = |\text{zFrac}_i - \text{zFrac}_j| a_0 a_z
+\end{align}
+The top three $d_{ij}$ in the relaxed (100), (110), and (111) surfaces are
+provided in Table \ref{tab:d}. On top of that, all the interplanar distances
+for the relaxed structures are plotted in Figure \ref{fig:d}. The unrelaxed
+spacing is equal to $d_{56}$. All three graphs show different trends. However,
+$d_{12}$ is always less than $d_{56}$. This is due to the relaxation of
+surfaces to reduce the surface energy.
 
+\begin{table}[ht]
+\centering
+\caption{The top three interplanar distances in the relaxed surfaces.}
+\label{tab:d}
+\begin{tabular}{llll}
+\toprule
+         & (100)    & (110)    & (111)    \\
+\midrule
+$d_{12}$ & 2.023622 & 1.882103 & 2.747325 \\
+$d_{23}$ & 2.065808 & 2.151400 & 2.742461 \\
+$d_{34}$ & 2.075414 & 2.033684 & 2.758839 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[ht]
+	\begin{subfigure}{0.33\textwidth}
+		\caption{}
+		\includegraphics[width=\textwidth]{data/dij_100.pdf}
+	\end{subfigure}
+	\begin{subfigure}{0.33\textwidth}
+		\caption{}
+		\includegraphics[width=\textwidth]{data/dij_110.pdf}
+	\end{subfigure}
+	\begin{subfigure}{0.33\textwidth}
+		\caption{}
+		\includegraphics[width=\textwidth]{data/dij_111.pdf}
+	\end{subfigure}
+	\caption{
+		Interplanar distances for fcc \textbf{(a)} (100), \textbf{(b)}
+		(110), and \textbf{(c)} (111) surfaces.
+	}
+	\label{fig:d}
+\end{figure}
+
+
+\FloatBarrier
 \section{Surface energies}
 
 \section{Numerical details}
