@@ -11,7 +11,22 @@
 \begin{document}
 \maketitle
 
+
 \section{Basis set convergence}
+To converge the basis set, ENCUT and K-point mesh density are varied. For the
+nominal case, ENCUT is considered to be 300 eV. This value is larger than the
+ENMAXs of both Zn and S as specified in the individual POTCAR files. A gamma
+centered mesh of $9 \times 9 \times 9$ is considered to be the nominal K-point
+mesh. Afterward, ENCUT is varied from 200 eV to 600 eV with a step of 50 eV. At
+350 eV, it is found that the successive difference in energy becomes less than
+1 meV/atom. This is subsequently selected as the ENCUT selection criterion.
+After setting ENCUT, K-point mesh density is altered to $k \times k \times k$
+where $k=3,5,7,\ldots,15$. It is observed that the successive difference in
+energy becomes negligible ($<$ 1 meV/atom) at $9 \times 9 \times 9$ gamma
+centered K-point mesh density. The results of all the convergence tests are
+displayed in Figure \ref{fig:conv}. Following the tests, an ENCUT of 350 eV and
+a $9 \times 9 \times 9$ K-point mesh density are chosen for the following VASP
+calculations.
 
 \begin{figure}[ht]
 	\begin{subfigure}{0.49\textwidth}
@@ -22,7 +37,7 @@
 		\caption{}
 		\includegraphics[width=\textwidth]{data/conv2.pdf}
 	\end{subfigure}
-	\caption{Convergence tests with respect to (a) ENCUT and (b) k-point
+	\caption{Convergence tests with respect to (a) ENCUT and (b) K-point
 	mesh.}
 	\label{fig:conv}
 \end{figure}
@@ -30,10 +45,10 @@
 
 \FloatBarrier
 \section{Energy vs. volume}
-An energy vs volume calculation is performed using the GGA pseudopotential. The
-result is plotted in Figure \ref{fig:ev}. The Birch-Murnaghan equation of state
-(B-M EOS) is used to find the minimum energy from the energy and volume data.
-This EOS is as follows.
+An energy vs volume calculation is performed using the GGA pseudopotential in
+VASP. The result is plotted in Figure \ref{fig:ev}. The Birch-Murnaghan
+equation of state (B-M EOS) is used to find the minimum energy from the energy
+and volume data. This EOS is as follows.
 
 \begin{align}
 	E(V) = E_0 + \frac{9V_0 B_0}{16} \bigg\{ \big[ (V_0/V)^{2/3} - 1
@@ -51,9 +66,43 @@ included in Figure \ref{fig:ev}.
 	\label{fig:ev}
 \end{figure}
 
+The minimum energy is found to be $E_0 = -6.84976192$, and it occurs at volume
+$V_0 = 40.43542639$. For the zincblende structure, the volume of the primitive
+cell is one fourth of that of the unit cell. Therefore, the equilibrium lattice
+parameter is as follows.
+\begin{align}
+	V_0 &= \frac{1}{4} a^3 \\
+	a &= (4V)^{1/3} \\
+	  &= 5.448463 \text{\AA}
+\end{align}
+
+GGA overestimates the lattice parameter. The AFLOW prototype encyclopedia lists
+5.4093 \AA as the lattice parameter of ZnS.
+
 
 \FloatBarrier
 \section{Density of states}
+Using the equilibrium structure, the density of states (DOS) for ZnS is
+calculated. The DOS is plotted in Figure \ref{fig:dos}. The Fermi energy level
+is found to be $E_f = 1.95901669$ eV. The bandgap is calculated from the DOSCAR
+file, and it turns out to be 1.9 eV. GGA underestimates the bandgap of ZnS.
+
+The local DOS data is also extracted from the DOSCAR file. The orbital DOS for
+both elements are compared right below the Fermi energy level. The lines of
+interest are provided below. It is apparent that the sulfur 3p orbital
+electrons are the dominant contributor to the top of the valence band. Also,
+$p_z$ have the highest LDOS out of all p orbitals.
+
+{\color{teal}
+\begin{verbatim}
+Zn
+1.833  0.6215E-04  0.1888E-02  0.1015E-02  0.2296E-02  0.4397E-02 0.9530E-02
+0.5791E-04  0.7824E-02  0.9957E-04
+S
+1.833  0.4746E-04  0.3352E-01  0.1850E-01  0.4076E-01  0.2644E-04 0.6290E-04
+0.1433E-05  0.5177E-04  0.2292E-05
+\end{verbatim}
+}
 
 \begin{figure}[ht]
 	\begin{subfigure}{0.49\textwidth}
@@ -72,6 +121,12 @@ included in Figure \ref{fig:ev}.
 
 \FloatBarrier
 \section{Band structures}
+The band structure of ZnS is calculated using the L-$\Gamma$-X path. Figure
+\ref{fig:bands} display the calculated band structure. It also annotates the
+special points (L, $\Gamma$, and X). ZnS has a direct bandgap as can be seen in
+the figure. This is because the maximum of the valence band and the minimum of
+the conduction band both occur at $\Gamma$. The bandgap of 1.9 eV for ZnS is
+also corroborated by this band structure.
 
 \begin{figure}[ht]
 	\begin{subfigure}{0.49\textwidth}
@@ -82,7 +137,7 @@ included in Figure \ref{fig:ev}.
 		\caption{}
 		\includegraphics[width=\textwidth]{data/bands2.pdf}
 	\end{subfigure}
-	\caption{Band structures of ZnS. The two figures differ only in the
+	\caption{Band structure of ZnS. The two figures differ only in the
 	y-axis limits.}
 	\label{fig:bands}
 \end{figure}
