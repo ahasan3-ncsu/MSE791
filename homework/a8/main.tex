@@ -108,8 +108,8 @@ a_y$. Table \ref{tab:se} lists the calculated surface energies. The (111)
 surface has the least energy. This is expected since (111) has the highest
 coordination. The (110) surface has the highest energy, followed by the (100)
 surface. The previous explanation works here as well because the (110) surface
-has the least coordination among the three. It is to be noted that GGA
-underestimates the surface energies in this case.
+has the least coordination among the three. It is to be noted that GGA tends to
+underestimate surface energies.
 
 \begin{table}[ht]
 \centering
@@ -119,26 +119,29 @@ underestimates the surface energies in this case.
 \toprule
 Surface   & Energy (eV/\AA$^2$)  \\
 \midrule
-(100)     & 0.0486  \\
-(110)     & 0.0532  \\
-(111)     & 0.0428  \\
+(100)     & 0.0523               \\
+(110)     & 0.0557               \\
+(111)     & 0.0466               \\
 \bottomrule
 \end{tabular}
 \end{table}
 
 
+\clearpage
 \section{Numerical details}
 The same GGA pseudopotential is used for both the surface and the bulk
-calculations. The ENCUT value is varied from 300 to 500 eV with a step size of
-25 eV. The selection criterion is that the successive difference in energy has
-to be less than 1 meV/atom. This criterion is satisfied at 400 eV, the same
+calculations. Initially, a $20 \times 20 \times 20$ gamma centered k-point mesh
+is chosen. The ENCUT value is then varied from 300 to 500 eV with a step size
+of 25 eV. The selection criterion is that the successive difference in energy
+has to be less than 1 meV/atom. This criterion is satisfied at 400 eV, the same
 cutoff for surface calculations. Afterwards, the gamma centered k-point mesh
-density is altered to $j \times j \times j$ where $j=9, 11, 13, \ldots, 21$. It
-is found that the successive difference in energies falls below 1 meV/atom when
-a mesh density of $17 \times 17 \times 17$ is used. The $E_{bulk}$ calculations
-are then performed with an ENCUT of 400 eV and a gamma centered k-point mesh
-density of $17 \times 17 \times 17$. All other options in the INCAR file are
-kept the same for both surface and bulk calculations.
+density is altered to $j \times j \times j$ where $j=10, 12, 14, \ldots, 24$.
+It is found that the successive difference in energies falls below 1 meV/atom
+when a mesh density of $20 \times 20 \times 20$ is used. Our initial guess
+turned out to be a good guess. The $E_{bulk}$ calculations are then performed
+with an ENCUT of 400 eV and a gamma centered k-point mesh density of $20 \times
+20 \times 20$. All other options in the INCAR file are kept the same for both
+surface and bulk calculations.
 
 \begin{figure}[ht]
 	\begin{subfigure}{0.49\textwidth}
