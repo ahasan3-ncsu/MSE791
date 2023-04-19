@@ -1,0 +1,52 @@
+\documentclass{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{xcolor, listings}
+\usepackage{graphicx, subcaption}
+\usepackage{amsmath, bm}
+\usepackage{placeins, booktabs}
+
+\title{\vspace{-1.0cm}MSE 791 Homework 9}
+\author{ATM Jahid Hasan}
+
+\begin{document}
+\maketitle
+
+\section{Vibrational frequency vs finite difference displacement}
+
+\begin{figure}[ht]
+	\centering
+	\includegraphics[width=0.7\textwidth]{data/vib.pdf}
+	\caption{
+		Vibrational frequency (cm$^{-1}$) against width of displacement
+		(\AA). The three regions are: {\color{red} (1)} numerical
+		precision error or DFT convergence limit region, {\color{red}
+		(2)} accurate or parabolic effect region, and {\color{red} (3)}
+		large displacement ($\delta b$) or non-parabolic effect region.
+	}
+	\label{fig:v}
+\end{figure}
+
+In this study, the vibrational mode of CO (carbon monoxide) is calculated using
+DFT as implemented in VASP. GGA pseudopotentials are used throughout the study.
+First, a large supercell with an intial CO bond length of 0.12 nm is specified
+in POSCAR. Afterward, optimization calculations are run using a Monkhorst-Pack
+scheme centered k-point density of $1 \times 1 \times 1$ and an ENMAX of 520
+eV. Only movement in one direction (z) is allowed in the optimization run. The
+optimized structure is then used for the vibrational mode calculations. For
+these calculations, movement in all directions are permitted. The finite
+difference displacement for the vibration calculations is fixed using the POTIM
+parameter in the INCAR file. Nine different POTIM values (0.0001, 0.001, 0.005,
+0.01, 0.015, 0.02, 0.04, 0.06, and 0.1 \AA) are used for the calculations. The
+resulting vibrational frequencies (in cm$^{-1}$) are plotted as a function of
+the width of displacement (\AA) in Figure \ref{fig:v}. Three distinct regions
+are visible in the graph. In region 1, the displacement is so small that the
+difference in energies because of changing the position of an atom is on the
+order of the convergence threshold. Therefore, the frequencies in this region
+are inaccurate. In region 2, the calculated frequencies are mostly converged.
+Here, the system is parabolic in energy. So, this region gives the correct
+vibrational frequencies. Lastly, region 3 represents atomic displacements that
+are too large, and there are non-parabolic effects. As a consequence, the
+calculated frequencies start to blow up in this region.
+
+
+\end{document}
