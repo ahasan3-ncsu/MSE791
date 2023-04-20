@@ -1,0 +1,46 @@
+\documentclass{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{xcolor, listings}
+\usepackage{graphicx, subcaption}
+\usepackage{amsmath, bm}
+\usepackage{placeins, booktabs}
+
+\title{MSE 791 Homework 10}
+\author{ATM Jahid Hasan}
+
+\begin{document}
+\maketitle
+
+\section{Phosphine flipping}
+
+\begin{figure}[ht]
+	\centering
+	\includegraphics{data/flip.pdf}
+	\caption{
+		Energy barrier relative to the minimum (eV) against reaction
+		coordinate (\AA) for Phosphine (H$_3$P).
+	}
+	\label{fig:a}
+\end{figure}
+
+Phosphine (H$_3$P) shows pyramidal inversion with an energy barrier of 132
+kJ/mol (1.37 eV). In this DFT study, the energy barrier of phosphine inversion
+is calculated using the nudged elastic band (NEB) method as implemented in
+VASP. First, an $8 \times 8 \times 8$ supercell containing a phosphine molecule
+is defined in POSCAR. The phosphorus atom is kept frozen in the middle of the
+supercell while hydrogen atoms are allowed to move. GGA pseudopotentials are
+used throughout the study. A $1 \times 1 \times 1$ gamma centered k-point mesh
+is used along with an ENCUT of 255.04 eV (POTCAR defined value). The phosphine
+molecule is first relaxed using conjugate gradient optimization. Afterward, the
+relaxed structure is used to create the two end points for the NEB run. These
+end points are geometrically flipped with respect to each other. The number of
+images for the NEB calculations is set to 9. After the completion of the NEB
+calculations, the energy values relative to the minimum are extracted with the
+help of the \texttt{nebbarrier.pl} script available in VASP Transition State
+Tools (VTST). These energies are plotted against the reaction coordinate
+(length along the minimum energy pathway) in Figure \ref{fig:a}. The energy
+barrier for phosphine inversion is found to be 1.44 eV. The calculated value in
+this work is 0.07 eV higher than the actual value.
+
+
+\end{document}

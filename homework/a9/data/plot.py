@@ -4,7 +4,7 @@ import sys
 import matplotlib.pyplot as plt
 
 file = sys.argv[1]
-with open('values.csv', 'r') as f:
+with open(file, 'r') as f:
     jar = f.readlines()
 
 potim = []; freq = []
